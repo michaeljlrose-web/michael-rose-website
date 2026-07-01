@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Rose — Marketing &amp; Communications</title>
+<meta name="description" content="Michael Rose — Communications and Marketing Specialist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MICHAEL ROSE — design tokens
+   Direction: comms/PR "briefing" aesthetic — dateline tags,
+   wire-paper background, condensed press-poster headlines.
+   ============================================================ */
+
+:root{
+  --ink:        #142031;   /* near-navy, primary text/bg */
+  --ink-soft:   #3b4759;
+  --paper:      #F1F0EA;   /* cool wire-paper */
+  --paper-2:    #E8E6DD;
+  --card:       #FFFFFF;
+  --gold:       #C7972E;   /* signal/accent — "breaking" mark */
+  --gold-soft:  #E9D6A6;
+  --teal:       #2F5D5A;   /* secondary accent */
+  --line:       rgba(20,32,49,0.14);
+  --line-strong:rgba(20,32,49,0.28);
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:    "IBM Plex Mono", "Courier New", monospace;
+
+  --maxw: 1180px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+::selection{background:var(--gold-soft); color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+/* ---------- dateline / eyebrow tag — the signature device ---------- */
+.dateline{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:14px;
+}
+.dateline::before{
+  content:"";
+  width:8px;height:8px;
+  background:var(--gold);
+  border-radius:50%;
+  flex:none;
+}
+.dateline .sep{color:var(--line-strong);}
+
+/* ---------- top bar / nav ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(241,240,234,0.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:74px;
+}
+.brand{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:24px;
+  letter-spacing:.01em;
+  text-decoration:none;
+  text-transform:uppercase;
+  display:flex; align-items:baseline; gap:8px;
+}
+.brand small{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+nav.primary{display:flex; gap:2px; align-items:center;}
+nav.primary a{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ink-soft);
+  padding:10px 14px;
+  position:relative;
+}
+nav.primary a:hover{color:var(--ink);}
+nav.primary a.active{color:var(--ink);}
+nav.primary a.active::after{
+  content:"";
+  position:absolute; left:14px; right:14px; bottom:5px;
+  height:2px; background:var(--gold);
+}
+.nav-toggle{display:none;}
+
+@media (max-width:860px){
+  nav.primary{
+    position:fixed; inset:74px 0 0 0; height:calc(100% - 74px);
+    background:var(--paper); flex-direction:column; align-items:flex-start;
+    padding:24px 28px; gap:6px; transform:translateY(-12px);
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    overflow:auto;
+  }
+  nav.primary.open{opacity:1; pointer-events:auto; transform:translateY(0);}
+  nav.primary a{font-size:18px; padding:14px 0; width:100%; border-bottom:1px solid var(--line);}
+  .nav-toggle{
+    display:flex; flex-direction:column; gap:5px; background:none; border:0;
+    cursor:pointer; padding:8px;
+  }
+  .nav-toggle span{width:24px; height:2px; background:var(--ink); display:block;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:96px 0 72px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+.hero h1{
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:clamp(46px, 7.2vw, 92px);
+  line-height:0.92;
+  letter-spacing:.005em;
+  margin:0 0 22px;
+}
+.hero h1 em{font-style:normal; color:var(--teal);}
+.hero p.lede{font-size:19px; color:var(--ink-soft); max-width:50ch; margin:0 0 28px;}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+.hero-photo{
+  position:relative; border:1px solid var(--line-strong);
+  background:var(--card);
+}
+.hero-photo img{filter:grayscale(45%) contrast(1.05);}
+.hero-photo .tag{
+  position:absolute; bottom:0; left:0; right:0;
+  background:var(--ink); color:var(--paper);
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; padding:9px 14px;
+}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr; gap:32px;}
+  .hero{padding:48px 0 48px;}
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:13px 22px;
+  border:1px solid var(--ink);
+  display:inline-block;
+  color:var(--ink);
+  background:transparent;
+  cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.btn:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+.btn.solid{background:var(--ink); color:var(--paper);}
+.btn.solid:hover{background:var(--teal); border-color:var(--teal);}
+.btn.gold{border-color:var(--gold); color:var(--ink);}
+.btn.gold:hover{background:var(--gold); border-color:var(--gold);}
+.btn.small{padding:9px 14px; font-size:11.5px;}
+.btn.ghost{border-color:var(--line-strong); color:var(--ink-soft);}
+
+/* ---------- section scaffolding ---------- */
+section{padding:84px 0;}
+section.tight{padding:56px 0;}
+section + section{border-top:1px solid var(--line);}
+.section-head{max-width:64ch; margin-bottom:48px;}
+.section-head h2{
+  font-family:var(--display);
+  text-transform:uppercase;
+  font-weight:700;
+  font-size:clamp(32px,4.4vw,52px);
+  line-height:1;
+  margin:0 0 14px;
+}
+.section-head p{color:var(--ink-soft); font-size:17px; margin:0;}
+
+/* ---------- nav cards (home) ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong);}
+.nav-card{
+  background:var(--card);
+  padding:36px 30px;
+  text-decoration:none;
+  color:var(--ink);
+  display:flex; flex-direction:column; gap:10px;
+  min-height:220px;
+  position:relative;
+  overflow:hidden;
+}
+.nav-card .num{font-family:var(--mono); font-size:12px; color:var(--gold); letter-spacing:.1em;}
+.nav-card h3{font-family:var(--display); text-transform:uppercase; font-size:28px; margin:0; font-weight:700;}
+.nav-card p{margin:0; color:var(--ink-soft); font-size:15px;}
+.nav-card .arrow{margin-top:auto; font-family:var(--mono); font-size:13px;}
+.nav-card::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  background:var(--teal); transform:scaleX(0); transform-origin:left;
+  transition:transform .35s ease;
+}
+.nav-card:hover::after{transform:scaleX(1);}
+.nav-card:hover h3{color:var(--teal);}
+
+@media (max-width:860px){.card-grid{grid-template-columns:1fr;}}
+
+/* ---------- stat strip ---------- */
+.stat-strip{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+.stat-strip div{padding:30px 24px; border-left:1px solid var(--line);}
+.stat-strip div:first-child{border-left:none;}
+.stat-strip .n{font-family:var(--display); font-size:40px; font-weight:700; color:var(--teal);}
+.stat-strip .l{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+@media (max-width:760px){.stat-strip{grid-template-columns:repeat(2,1fr);} .stat-strip div{border-left:1px solid var(--line);} .stat-strip div:nth-child(odd){border-left:none;}}
+
+/* ---------- timeline (experience) ---------- */
+.role{
+  display:grid; grid-template-columns:240px 1fr; gap:40px;
+  padding:48px 0; border-top:1px solid var(--line);
+}
+.role:first-of-type{border-top:none;}
+.role-meta{font-family:var(--mono); font-size:13px; color:var(--ink-soft);}
+.role-meta .org{font-family:var(--display); text-transform:uppercase; font-size:24px; color:var(--ink); font-weight:700; line-height:1.05; margin-bottom:8px;}
+.role-meta .when{display:block; margin-top:10px; color:var(--gold);}
+.role-body h4{font-family:var(--body); font-weight:700; font-size:19px; margin:0 0 12px;}
+.role-body ul{margin:14px 0; padding-left:18px;}
+.role-body li{margin-bottom:7px; color:var(--ink-soft);}
+.role-body p{color:var(--ink-soft);}
+
+.case-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:28px;}
+.case{background:var(--card); border:1px solid var(--line); }
+.case img{aspect-ratio:4/3; object-fit:cover; width:100%;}
+.case .case-body{padding:16px 18px;}
+.case h5{font-family:var(--display); text-transform:uppercase; font-size:18px; margin:0 0 6px;}
+.case p{font-size:14px; color:var(--ink-soft); margin:0;}
+@media (max-width:860px){.role{grid-template-columns:1fr;} .case-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.case-grid{grid-template-columns:1fr;}}
+
+/* ---------- about / value cards ---------- */
+.value-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong);}
+.value{background:var(--card); padding:34px;}
+.value .dateline{margin-bottom:10px;}
+.value h3{font-family:var(--display); text-transform:uppercase; font-size:24px; margin:0 0 10px; font-weight:700;}
+.value p{color:var(--ink-soft); margin:0;}
+@media (max-width:760px){.value-grid{grid-template-columns:1fr;}}
+
+/* ---------- portfolio links list ---------- */
+.linklist{list-style:none; padding:0; margin:0; border-top:1px solid var(--line);}
+.linklist li{border-bottom:1px solid var(--line);}
+.linklist a{
+  display:flex; justify-content:space-between; gap:20px; align-items:center;
+  padding:16px 0; text-decoration:none; color:var(--ink);
+}
+.linklist a:hover{color:var(--teal);}
+.linklist .ext{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+
+/* ---------- insights ---------- */
+.insights-toolbar{
+  display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.post-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.post-card{
+  background:var(--card); border:1px solid var(--line);
+  display:flex; flex-direction:column; min-height:260px;
+  text-decoration:none; color:var(--ink); position:relative;
+}
+.post-card .post-card-top{padding:22px 22px 0;}
+.post-card .topic{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);}
+.post-card h3{font-family:var(--display); text-transform:uppercase; font-size:23px; margin:10px 0 10px; font-weight:700; line-height:1.05;}
+.post-card p{color:var(--ink-soft); font-size:14.5px; padding:0 22px; flex:1;}
+.post-card .meta{
+  font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+  border-top:1px solid var(--line); padding:14px 22px; display:flex; justify-content:space-between;
+}
+.post-card-actions{position:absolute; top:14px; right:14px; display:flex; gap:6px;}
+.post-card-actions button{
+  font-family:var(--mono); font-size:10px; text-transform:uppercase;
+  background:var(--paper); border:1px solid var(--line-strong);
+  padding:5px 8px; cursor:pointer;
+}
+.post-card-actions button:hover{background:var(--ink); color:var(--paper);}
+.empty-state{
+  border:1px dashed var(--line-strong); padding:60px 30px; text-align:center; color:var(--ink-soft);
+  font-family:var(--mono); font-size:13px; letter-spacing:.04em;
+}
+@media (max-width:860px){.post-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.post-grid{grid-template-columns:1fr;}}
+
+/* article view */
+.article-head{max-width:74ch; margin-bottom:40px;}
+.article-head h1{
+  font-family:var(--display); text-transform:uppercase; font-weight:700;
+  font-size:clamp(34px,5.4vw,56px); line-height:1; margin:18px 0 18px;
+}
+.article-body{max-width:74ch; font-size:18px; color:var(--ink-soft);}
+.article-body p{margin:0 0 22px;}
+
+/* ---------- editor (insights composer) ---------- */
+.editor-backdrop{
+  position:fixed; inset:0; background:rgba(20,32,49,0.55);
+  display:none; align-items:flex-start; justify-content:center;
+  padding:40px 18px; z-index:100; overflow:auto;
+}
+.editor-backdrop.open{display:flex;}
+.editor{
+  background:var(--paper); border:1px solid var(--line-strong);
+  max-width:760px; width:100%; padding:34px;
+}
+.editor h2{font-family:var(--display); text-transform:uppercase; margin:0 0 22px; font-size:28px;}
+.field{margin-bottom:18px;}
+.field label{
+  display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-soft); margin-bottom:7px;
+}
+.field input, .field textarea, .field select{
+  width:100%; padding:11px 12px; border:1px solid var(--line-strong);
+  background:var(--card); font-family:var(--body); font-size:15px; color:var(--ink);
+}
+.field textarea{min-height:220px; resize:vertical; line-height:1.6;}
+.editor-actions{display:flex; justify-content:space-between; gap:12px; margin-top:8px;}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+.contact-card{background:var(--card); border:1px solid var(--line); padding:38px;}
+.contact-row{display:flex; justify-content:space-between; padding:16px 0; border-top:1px solid var(--line);}
+.contact-row:first-child{border-top:none;}
+.contact-row .k{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.contact-row a{text-decoration:none; font-size:16px;}
+.contact-row a:hover{color:var(--teal);}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--ink); color:var(--paper);
+  padding:48px 0 32px;
+}
+footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;}
+footer .brand{color:var(--paper);}
+footer a.social{
+  text-decoration:none; font-family:var(--mono); font-size:12px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--paper);
+  border:1px solid rgba(241,240,234,0.35); padding:9px 16px;
+}
+footer a.social:hover{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+footer .fine{font-family:var(--mono); font-size:11px; color:rgba(241,240,234,0.5); margin-top:24px;}
+
+/* ---------- scroll reveal ---------- */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-stagger > *{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);}
+.reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.02s;}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.10s;}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.18s;}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.26s;}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.34s;}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.42s;}
+
+/* page intro fade */
+.page-fade{animation:pageFade .5s ease both;}
+@keyframes pageFade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* progress bar */
+#scroll-progress{
+  position:fixed; top:0; left:0; height:3px; background:var(--gold);
+  z-index:60; width:0%; transition:width .08s linear;
+}
+
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12.5px;
+  letter-spacing:.05em; padding:13px 20px; opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease; z-index:200;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+</style>
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" onclick="showPage('home'); return false;">Michael Rose <small>Comms / Marketing</small></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav.primary').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <nav class="primary">
+      <a href="#" onclick="showPage('home'); return false;" data-page="home">Home</a>
+      <a href="#" onclick="showPage('about'); return false;" data-page="about">About</a>
+      <a href="#" onclick="showPage('experience'); return false;" data-page="experience">Experience</a>
+      <a href="#" onclick="showPage('portfolio'); return false;" data-page="portfolio">Portfolio</a>
+      <a href="#" onclick="showPage('insights'); return false;" data-page="insights">Insights</a>
+      <a href="#" onclick="showPage('contact'); return false;" data-page="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+<div id="page-home" class="site-page">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="dateline">Communications &amp; Marketing Specialist <span class="sep">/</span> United Kingdom</div>
+        <h1>Bringing brands <em>to life.</em></h1>
+        <p class="lede">Dedicated Communications and Marketing Specialist with a track record of crafting and executing short and long-term strategy — from national campaigns to NHS public health messaging.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#" onclick="showPage('about'); return false;">About me</a>
+          <a class="btn gold" href="#" onclick="showPage('insights'); return false;">Read the insights</a>
+          <a class="btn ghost" href="#">View CV ↗</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCTUjPq3oQPEoIA5bHEht5g2-wESgjIWOqN8OCl4O5DA3DwL4pAAP2YA50zLrEHoPqocANehFKgMdYVWUgQRMLVJ9YrsQuaqfyDzGgDRdqf4LBJ9Ux9fYtOMrOPOo8Z2Q_CBXzLDJD0LYR782oPCl-D6SYgVkVUw0y8vtaXOhhLdSqcCkpDIK8YdM_GbKLuugbOrPxPMGIR0Ig4MrWzl_EA_vbelb2IOLKddgvXVmg=w900" alt="Michael Rose">
+        <div class="tag">Marketing Advisor — BWB Consulting</div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="stat-strip reveal-stagger">
+      <div><div class="n">3+</div><div class="l">Sectors worked across</div></div>
+      <div><div class="n">40+</div><div class="l">Capability statements produced</div></div>
+      <div><div class="n">5</div><div class="l">Prospectus editions led</div></div>
+      <div><div class="n">7+</div><div class="l">Press releases published</div></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dateline">Where to next</div>
+        <h2>Explore the brief.</h2>
+        <p>Years of experience spanning Marketing Advisor at BWB Consulting to Communications and Engagement Officer at NHS England, with skills honed in copywriting, content creation and social media management.</p>
+      </div>
+      <div class="card-grid reveal-stagger">
+        <a class="nav-card" href="#" onclick="showPage('about'); return false;"><span class="num">01</span><h3>About me</h3><p>How I work, what drives me, and what happens outside the day job.</p><span class="arrow">Learn more →</span></a>
+        <a class="nav-card" href="#" onclick="showPage('experience'); return false;"><span class="num">02</span><h3>Experience</h3><p>BWB Consulting, NHS England and the University of Nottingham.</p><span class="arrow">See where I've worked →</span></a>
+        <a class="nav-card" href="#" onclick="showPage('portfolio'); return false;"><span class="num">03</span><h3>Portfolio</h3><p>Campaigns, capability statements, press and prospectus work.</p><span class="arrow">Check out the work →</span></a>
+        <a class="nav-card" href="#" onclick="showPage('insights'); return false;"><span class="num">04</span><h3>Insights</h3><p>Thought leadership and short essays on marketing strategy.</p><span class="arrow">Read the latest →</span></a>
+        <a class="nav-card" href="#" onclick="showPage('contact'); return false;"><span class="num">05</span><h3>Contact</h3><p>Open to new opportunities — get in touch directly.</p><span class="arrow">Say hello →</span></a>
+        <a class="nav-card" href="https://www.linkedin.com/in/michael-rose1/" target="_blank" rel="noopener"><span class="num">06</span><h3>LinkedIn</h3><p>Connect with me and follow my professional updates.</p><span class="arrow">Visit profile ↗</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-about" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:48px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div class="reveal">
+        <div class="dateline">Profile</div>
+        <h1>Bringing the brand<br><em>to life.</em></h1>
+        <p class="lede">I believe strong relationships are at the heart of effective communication — working closely with clients, colleagues and stakeholders, and prioritising trust over transactions.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="value-grid reveal-stagger">
+        <div class="value"><div class="dateline">01 <span class="sep">/</span> Relationships</div><h3>Bringing the brand to life</h3><p>Whether it's working closely with clients, collaborating with colleagues, or engaging with stakeholders, I prioritise understanding their needs and fostering trust. This approach leads to smoother project execution and more authentic marketing outcomes.</p></div>
+        <div class="value"><div class="dateline">02 <span class="sep">/</span> Channels</div><h3>Maximising impact across all channels</h3><p>Experience across a wide range of marketing channels has given me valuable skill managing multi-channel projects — working from print media through to websites, creating dynamic, customer-focused campaigns and materials.</p></div>
+        <div class="value"><div class="dateline">03 <span class="sep">/</span> Leadership</div><h3>Working as part of a team</h3><p>I strive to create a positive, productive team environment by leading by example. My leadership style centres on support and empowerment — everyone should have the knowledge to do the job, and no one should be afraid to ask questions.</p></div>
+        <div class="value"><div class="dateline">04 <span class="sep">/</span> Strategy</div><h3>Creative problem solving</h3><p>In the fast-paced world of marketing, challenges are inevitable. I thrive on finding innovative solutions to complex problems — developing strategies that address issues and capitalise on opportunities.</p></div>
+        <div class="value"><div class="dateline">05 <span class="sep">/</span> Craft</div><h3>Content creation &amp; copywriting</h3><p>Crafting compelling stories is one of my core strengths. Whether it's a press release, social post or a full campaign, I ensure content is engaging, clear and aligned with the brand's voice — across formats and platforms, for diverse audiences.</p></div>
+        <div class="value"><div class="dateline">06 <span class="sep">/</span> Outside of work</div><h3>Field, dog, daughter</h3><p>Outside of work, you'll find me in the middle of a field with my family, trying to wrangle my spaniel — and advising my daughter not to copy what the dog does. I follow Nottingham Forest and support Leicester Tigers, and try to fit in some golf between a chaotic calendar.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap reveal" style="text-align:center;">
+      <div class="dateline" style="justify-content:center;">Next up</div>
+      <h2 class="section-head" style="margin:0 auto 24px; display:inline-block;">See where this experience has been put to work.</h2><br>
+      <a class="btn solid" href="#" onclick="showPage('experience'); return false;">View experience →</a>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-experience" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div class="reveal">
+        <div class="dateline">Career record</div>
+        <h1>Experience</h1>
+        <p class="lede">From national consultancy campaigns to public health messaging at scale — here's where the work has happened.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="role reveal" style="border-top:none;">
+        <div class="role-meta"><div class="org">BWB Consulting</div>Marketing Advisor<span class="when">Current role</span></div>
+        <div class="role-body">
+          <h4>Originally brought in for copywriting — expanded into strategy, social and the full marketing function.</h4>
+          <ul>
+            <li>Lead and manage national and regional campaigns in direct collaboration with the Executive Board and Regional Teams</li>
+            <li>Manage and produce website content that is SEO-rich and customer-focused</li>
+            <li>Produce a library of marketing materials aimed at business growth and brand awareness</li>
+            <li>Manage the marketing calendar and the team's workload to maximise ROI</li>
+            <li>Trusted leader within the company at all levels, with a focus on strategy and copywriting</li>
+            <li>Manage company social media accounts, producing and scheduling content</li>
+            <li>Produce and manage social media advertising, increasing brand awareness and website visits</li>
+          </ul>
+          <div class="case-grid">
+            <div class="case"><div class="case-body"><h5>Capability statements</h5><p>40+ statements designed and produced by region, market and growth area, plus 2-pagers on key services.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Updated website</h5><p>Design and copywriting for a new SEO-focused website, with analytics monitoring to drive continuous improvement.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Brand refresh</h5><p>Produced a refreshed brand identity with new guidelines and a tone-of-voice guide to match the new site.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-meta"><div class="org">NHS England — Midlands</div>Communications and Engagement Officer</div>
+        <div class="role-body">
+          <h4>Delivering key messaging across channels for the Midlands Team, leading on cancer and heart health.</h4>
+          <ul>
+            <li>Create press releases, social posts, newsletters, webpages, advertising and media scripts</li>
+            <li>Manage social media accounts, increasing reach and interactions on Twitter, Facebook and Instagram</li>
+            <li>Develop communications strategies, including marketing materials for use across channels</li>
+            <li>Liaise with stakeholders to create quotes and set up interviews with media broadcasters</li>
+            <li>Create content for local newsletters and email communications</li>
+            <li>Lead on cancer and heart health for the Midlands region, the central figure for NHS Trust Comms Teams</li>
+          </ul>
+          <div class="case-grid">
+            <div class="case"><div class="case-body"><h5>Hypertension week</h5><p>Two survivor stories on journey and key warning signs for the public to look for.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Know your numbers</h5><p>A national campaign reminding everyone to know their numbers for heart health.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Leicester cancer bus</h5><p>Organised the nationwide cancer bus to visit Leicester with survivors to engage the press.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-meta"><div class="org">University of Nottingham</div>Marketing Officer</div>
+        <div class="role-body">
+          <h4>Student Recruitment Marketing — five prospectus editions, virtual open days through lockdown.</h4>
+          <ul>
+            <li>Project manager for key events — increased visitors even through the pandemic after moving online</li>
+            <li>Led use of digital analytics to improve campaigns and the customer journey</li>
+            <li>Managed procurement and implementation of a new email marketing system, University-wide</li>
+            <li>Built and nourished relationships with external providers — designers, printers and more</li>
+            <li>Increased reach and performance of social and digital advertising, driving more traffic and goal completions</li>
+            <li>Managed the customer journey through site funnels, improving the visitor experience</li>
+            <li>Trained marketing staff on the email system and best practice, lifting open and click-through rates</li>
+            <li>Audited the marketing plan to find gaps and implement new methods throughout</li>
+          </ul>
+          <div class="case-grid">
+            <div class="case"><div class="case-body"><h5>Undergraduate prospectus</h5><p>Copywriting, photoshoots and editing across five iterations of the prospectus.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Virtual open days</h5><p>Led the marketing of virtual open days — site, email, digital and social advertising.</p></div></div>
+            <div class="case"><div class="case-body"><h5>Recruitment guides</h5><p>Production and design of accommodation guide, open days map, teachers pack and parents guide.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap reveal" style="text-align:center;">
+      <a class="btn solid" href="#" onclick="showPage('portfolio'); return false;">View full portfolio →</a>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-portfolio" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div class="reveal">
+        <div class="dateline">Selected work</div>
+        <h1>Portfolio</h1>
+        <p class="lede">A diverse spread of projects across my career — campaigns, capability documents, press and recruitment marketing.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="role reveal" style="border-top:none;">
+        <div class="role-meta"><div class="org">BWB Consulting</div></div>
+        <div class="role-body">
+          <h4>The company's only marketing team member — a new website, key materials and a steady stream of news articles.</h4>
+          <p>I produced the website's copy and layout, ensuring every page was SEO optimised and met visitor needs, and manage analytics on an ongoing basis. My contributions increased average time on site from 20 seconds to over a minute, with multiple pages visited per session.</p>
+          <p>All the articles, thought leadership pieces and press releases on the <a href="https://www.bwbconsulting.com/insights/" target="_blank" rel="noopener" style="text-decoration:underline; text-decoration-color:var(--gold);">BWB insights page ↗</a> were written by me.</p>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-meta"><div class="org">NHS England</div></div>
+        <div class="role-body">
+          <h4>Press releases picked up by national and regional outlets.</h4>
+          <ul class="linklist">
+            <li><a href="https://www.england.nhs.uk/midlands/2022/11/10/digital-investment-to-help-reduce-cancer-backlogs-in-west-midlands/" target="_blank" rel="noopener">Digital investment to help reduce cancer backlogs in West Midlands <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/09/01/get-to-know-your-numbers-this-week/" target="_blank" rel="noopener">Know your numbers week <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/08/18/nhs-urges-a-level-students-to-consider-a-career-in-healthcare/" target="_blank" rel="noopener">A-Level results day <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/08/08/midlands-developing-aspirant-ethnic-minority-leaders-programme-shortlisted-for-2022-health-service-journal-awards/" target="_blank" rel="noopener">Developing Aspirant Leaders Programme <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/07/06/nhs-parliamentary-awards-national-honours-for-midlands-nhs-staff/" target="_blank" rel="noopener">NHS Parliamentary Awards <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/05/17/may-measurement-month-and-world-hypertension-day-east-midlands-alans-story/" target="_blank" rel="noopener">May Measurement Month — East <span class="ext">↗</span></a></li>
+            <li><a href="https://www.england.nhs.uk/midlands/2022/05/17/may-measurement-month-and-world-hypertension-day-west-midlands-chriss-story/" target="_blank" rel="noopener">May Measurement Month — West <span class="ext">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-meta"><div class="org">University of Nottingham</div></div>
+        <div class="role-body">
+          <h4>Recruitment materials and the first Open Days run entirely in lockdown.</h4>
+          <p>Produced the Undergraduate Prospectus 2020–2023, an Accommodation Guide, a Parents' Guide and a Teachers Pack. When the pandemic cancelled physical open days, I led the campaign to deliver virtual open days instead — a new site refined across three iterations using survey and analytics data. The format remains in use by the University today.</p>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-meta"><div class="org">Independent consulting</div></div>
+        <div class="role-body">
+          <h4>Brand identity for a local beauty business — built with zero budget.</h4>
+          <p>Designed a full set of materials including a banner, price list and business card, paired with a short local campaign targeting new customers. The result was a considerable rise in repeat visitors and local recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap reveal" style="text-align:center;">
+      <a class="btn solid" href="#" onclick="showPage('insights'); return false;">Go to Insights →</a>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-insights" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div class="reveal">
+        <div class="dateline">Thought leadership</div>
+        <h1>Insights</h1>
+        <p class="lede">Notes, opinions and short essays on marketing strategy, brand and communications — written and published directly from this page.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="insights-toolbar reveal">
+        <div class="dateline" style="margin:0;">Filed by Michael Rose <span class="sep">/</span> <span id="post-count">0 posts</span></div>
+        <button class="btn solid" id="new-post-btn">+ New post</button>
+      </div>
+      <div id="post-grid" class="post-grid reveal-stagger"></div>
+      <div id="empty" class="empty-state" style="display:none; margin-top:8px;">
+        No posts yet. Click "+ New post" to publish your first piece of thought leadership.
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-article" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div>
+        <button class="btn ghost small" onclick="showPage('insights'); return false;" style="margin-bottom:24px;">← Back to Insights</button>
+        <div id="article-head" class="article-head"></div>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div id="article-body" class="article-body"></div>
+    </div>
+  </section>
+</div>
+
+
+<div id="page-contact" class="site-page" style="display:none;">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap" style="grid-template-columns:1fr;">
+      <div class="reveal">
+        <div class="dateline">Get in touch</div>
+        <h1>Contact</h1>
+        <p class="lede">If you want to get in touch about new opportunities, collaborations, or anything in the insights section, use the details below.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-row"><span class="k">Email</span><a href="mailto:michaeljlrose@gmail.com">michaeljlrose@gmail.com</a></div>
+          <div class="contact-row"><span class="k">Mobile</span><a href="tel:+447806298903">+44 7806 298903</a></div>
+          <div class="contact-row"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/michael-rose1/" target="_blank" rel="noopener">linkedin.com/in/michael-rose1 ↗</a></div>
+        </div>
+        <div class="reveal" style="display:flex; align-items:center;">
+          <p style="color:var(--ink-soft); font-size:17px;">I'm always happy to discuss marketing strategy, brand work, or where my background in comms and copywriting could help. The fastest way to reach me is email — I'll usually reply within a day or two.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#" onclick="showPage('home'); return false;">Michael Rose</a>
+    <a class="social" href="https://www.linkedin.com/in/michael-rose1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <div class="wrap"><div class="fine">© 2025 Michael Rose. Built for the open web.</div></div>
+</footer>
+
+
+<div class="editor-backdrop" id="editor-backdrop">
+  <div class="editor">
+    <h2 id="editor-title">New post</h2>
+    <form id="post-form">
+      <input type="hidden" id="post-id">
+      <div class="field"><label for="f-title">Headline</label><input type="text" id="f-title" required placeholder="e.g. Why brand consistency beats brand cleverness"></div>
+      <div class="field"><label for="f-topic">Topic tag</label><input type="text" id="f-topic" required placeholder="e.g. Brand Strategy"></div>
+      <div class="field"><label for="f-excerpt">Standfirst (shown on the card)</label><input type="text" id="f-excerpt" required maxlength="200" placeholder="A short summary readers see before clicking in"></div>
+      <div class="field"><label for="f-body">Article body</label><textarea id="f-body" required placeholder="Write your post here. Leave a blank line between paragraphs."></textarea></div>
+      <div class="editor-actions"><button type="button" class="btn ghost" id="cancel-btn">Cancel</button><button type="submit" class="btn solid">Publish post</button></div>
+    </form>
+  </div>
+</div>
+
+
+<script>
+// --- Page router (must come first) ---
+
+const PAGES = ['home','about','experience','portfolio','insights','contact','article'];
+function showPage(name) {
+  PAGES.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.style.display = (p === name) ? '' : 'none';
+  });
+  // update nav active state
+  document.querySelectorAll('nav.primary a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+  // close mobile nav
+  document.querySelector('nav.primary').classList.remove('open');
+  // scroll to top
+  window.scrollTo({top: 0, behavior: 'auto'});
+  // re-run reveals
+  setTimeout(reinitReveals, 50);
+  // re-render insights when switching to that page
+  if (name === 'insights' && typeof renderCards === 'function') renderCards();
+}
+
+function reinitReveals() {
+  const els = document.querySelectorAll('.reveal:not(.in), .reveal-stagger:not(.in)');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => { el.classList.remove('in'); io.observe(el); });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  showPage('home');
+});
+
+
+// --- Shared behaviours ---
+// ============================================================
+// Shared site behaviour: nav, scroll reveal, progress bar
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => { // shared init
+
+  // --- mobile nav toggle ---
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('nav.primary');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  }
+
+  // --- mark active nav link ---
+  const path = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('nav.primary a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href === path || (path === '' && href === 'index.html')) a.classList.add('active');
+  });
+
+  // --- scroll progress bar ---
+  let bar = document.getElementById('scroll-progress');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'scroll-progress';
+    document.body.prepend(bar);
+  }
+  const onScroll = () => {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = max > 0 ? `${(scrolled / max) * 100}%` : '0%';
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // --- scroll reveal via IntersectionObserver ---
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+});
+
+// --- toast helper, used by insights page too ---
+function showToast(msg) {
+  let t = document.querySelector('.toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+
+// --- Insights system ---
+
+// ============================================================
+// Insights: localStorage-backed post system
+// ============================================================
+
+const STORAGE_KEY = 'mr_insights_posts';
+
+function loadPosts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+function savePosts(posts) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+}
+function formatDate(ts) {
+  return new Date(ts).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+}
+
+function renderCards() {
+  const posts = loadPosts();
+  const grid = document.getElementById('post-grid');
+  const empty = document.getElementById('empty');
+  const countEl = document.getElementById('post-count');
+  if (!grid) return;
+
+  countEl.textContent = posts.length + ' post' + (posts.length !== 1 ? 's' : '');
+
+  if (posts.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    grid.classList.remove('reveal-stagger');
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = '';
+
+  posts.slice().reverse().forEach(post => {
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.innerHTML = `
+      <div class="post-card-top">
+        <div class="topic">${escHtml(post.topic)}</div>
+        <h3>${escHtml(post.title)}</h3>
+      </div>
+      <p>${escHtml(post.excerpt)}</p>
+      <div class="meta">
+        <span>${formatDate(post.ts)}</span>
+        <span>Read →</span>
+      </div>
+      <div class="post-card-actions">
+        <button onclick="editPost('${post.id}', event)">Edit</button>
+        <button onclick="deletePost('${post.id}', event)">Delete</button>
+      </div>
+    `;
+    card.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      openArticle(post.id);
+    });
+    grid.appendChild(card);
+  });
+
+  // re-trigger stagger reveal
+  grid.classList.add('reveal-stagger');
+  setTimeout(() => grid.classList.add('in'), 50);
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openArticle(id) {
+  const posts = loadPosts();
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  window.__viewingPost = post;
+  showPage('article');
+  renderArticle(post);
+}
+
+function renderArticle(post) {
+  const head = document.getElementById('article-head');
+  const body = document.getElementById('article-body');
+  if (!head || !body) return;
+  head.innerHTML = `
+    <div class="dateline">${escHtml(post.topic)} <span class="sep">/</span> ${formatDate(post.ts)}</div>
+    <h1>${escHtml(post.title)}</h1>
+    <p style="color:var(--ink-soft); font-size:19px; margin:0;">${escHtml(post.excerpt)}</p>
+  `;
+  body.innerHTML = post.body.split(/\n\s*\n/).map(p => `<p>${escHtml(p.trim())}</p>`).join('');
+}
+
+function deletePost(id, e) {
+  e.stopPropagation();
+  if (!confirm('Delete this post?')) return;
+  const posts = loadPosts().filter(p => p.id !== id);
+  savePosts(posts);
+  renderCards();
+  showToast('Post deleted.');
+}
+
+function editPost(id, e) {
+  e.stopPropagation();
+  const posts = loadPosts();
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  openEditor(post);
+}
+
+function openEditor(post = null) {
+  const backdrop = document.getElementById('editor-backdrop');
+  const titleEl = document.getElementById('editor-title');
+  document.getElementById('post-id').value = post ? post.id : '';
+  document.getElementById('f-title').value = post ? post.title : '';
+  document.getElementById('f-topic').value = post ? post.topic : '';
+  document.getElementById('f-excerpt').value = post ? post.excerpt : '';
+  document.getElementById('f-body').value = post ? post.body : '';
+  titleEl.textContent = post ? 'Edit post' : 'New post';
+  backdrop.classList.add('open');
+}
+
+function closeEditor() {
+  document.getElementById('editor-backdrop').classList.remove('open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('new-post-btn');
+  if (btn) btn.addEventListener('click', () => openEditor());
+
+  const cancel = document.getElementById('cancel-btn');
+  if (cancel) cancel.addEventListener('click', closeEditor);
+
+  const backdrop = document.getElementById('editor-backdrop');
+  if (backdrop) {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeEditor();
+    });
+  }
+
+  const form = document.getElementById('post-form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('post-id').value || 'post_' + Date.now();
+      const posts = loadPosts();
+      const idx = posts.findIndex(p => p.id === id);
+      const post = {
+        id,
+        title: document.getElementById('f-title').value.trim(),
+        topic: document.getElementById('f-topic').value.trim(),
+        excerpt: document.getElementById('f-excerpt').value.trim(),
+        body: document.getElementById('f-body').value.trim(),
+        ts: idx > -1 ? posts[idx].ts : Date.now()
+      };
+      if (idx > -1) posts[idx] = post;
+      else posts.push(post);
+      savePosts(posts);
+      closeEditor();
+      renderCards();
+      showToast(idx > -1 ? 'Post updated.' : 'Post published!');
+    });
+  }
+
+  renderCards();
+});
+
+</script>
+</body>
+</html>
