@@ -1,0 +1,15 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: insights
+    label: Insights
+    type: collection
+    path: _insights
+    fields:
+      - { name: title, label: Headline, type: string }
+      - { name: topic, label: Topic tag, type: string }
+      - { name: excerpt, label: Standfirst, type: string }
+      - { name: body, label: Article body, type: rich-text }
+      - { name: date, label: Date, type: date }
